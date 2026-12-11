@@ -1,3 +1,9 @@
+## Unreleased
+
+- Publish tool annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`,
+  `openWorldHint`) on every tool, matching the interface the Codex server exposes.
+  Hosts may ignore them; they change no behaviour in clients that do.
+
 # Changelog
 
 ## 1.0.0

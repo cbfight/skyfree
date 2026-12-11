@@ -430,6 +430,23 @@ func numOr(_ a: [String: Any], _ k: String, _ d: Double) -> Double {
     return num(a, k)
 }
 
+// Tool annotations, matching the MCP hints the Codex server publishes. Hosts are free
+// to ignore them; none of mine read them today, so they change no behaviour here.
+func annotatedTools() -> [[String: Any]] {
+    let readOnly: Set<String> = ["list_apps", "get_app_state", "screenshot", "window_frame"]
+    let idempotent: Set<String> = ["list_apps", "get_app_state", "screenshot", "window_frame",
+                                   "set_value", "select_text", "press_key"]
+    return tools.map { entry in
+        var t = entry
+        let n = t["name"] as? String ?? ""
+        t["annotations"] = ["readOnlyHint": readOnly.contains(n),
+                            "destructiveHint": !readOnly.contains(n),
+                            "idempotentHint": idempotent.contains(n),
+                            "openWorldHint": false]
+        return t
+    }
+}
+
 func num(_ a: [String: Any], _ k: String) -> Double {
     if let d = a[k] as? Double { return d }
     if let i = a[k] as? Int { return Double(i) }
@@ -452,7 +469,7 @@ func handle(_ req: [String: Any]) -> [String: Any]? {
                            "serverInfo": ["name": "skyfree", "version": SKYFREE_VERSION]]]
     }
     if method == "ping" { return ["jsonrpc": "2.0", "id": id as Any, "result": [:]] }
-    if method == "tools/list" { return ["jsonrpc": "2.0", "id": id as Any, "result": ["tools": tools]] }
+    if method == "tools/list" { return ["jsonrpc": "2.0", "id": id as Any, "result": ["tools": annotatedTools()]] }
     if method.hasPrefix("notifications/") { return nil }
     if method == "tools/call" {
         let params = req["params"] as? [String: Any] ?? [:]
