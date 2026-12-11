@@ -1,11 +1,18 @@
 # skyfree
 
-A computer-use MCP server for macOS, written in Swift. It reads the Accessibility tree
-and synthesizes mouse and keyboard events. It makes no network calls, needs no login, and
-ships no helper process, daemon, or signed service. One binary, one socket to your client.
+A computer-use MCP server for macOS. It reads the Accessibility tree and posts mouse and
+keyboard events, speaking MCP over stdio. One Swift binary, no account, no background
+service, no network calls.
 
-Built because the alternatives want an account, a background service, and telemetry. This
-does not.
+It exists because the computer-use servers I could install wanted a login, a helper daemon,
+and a telemetry connection. This needs none of that, and its whole surface fits in one
+file you can read in a sitting.
+
+## Status
+
+Early. Built and tested on macOS 26 on a single Mac mini, against Finder, TextEdit, and
+System Settings. Universal binary, arm64 and x86_64. It does not sandbox what it drives:
+if the Accessibility grant is on, it can act anywhere in the session.
 
 ## Requirements
 
