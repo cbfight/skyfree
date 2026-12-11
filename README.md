@@ -130,6 +130,16 @@ make universal # cross-compile both architectures
 The server is one file, `Sources/main.swift`. Top-level code handles CLI flags, the stdio
 loop, and the socket mode. All diagnostics go to stderr so stdout stays valid JSON-RPC.
 
+## Acknowledgements
+
+The tool surface (names and argument shapes) follows the computer-use MCP server that ships
+with OpenAI's Codex, which is Apache-2.0 licensed. No code was copied: skyfree is an
+independent Swift implementation of the same interface, so the API stays compatible with
+clients written for it. The two extras here, `screenshot` and `window_frame`, have no
+counterpart there.
+
+skyfree is not affiliated with or endorsed by OpenAI.
+
 ## License
 
 MIT. See LICENSE.
