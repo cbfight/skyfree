@@ -2,3 +2,6 @@ build/
 *.app/
 .DS_Store
 *.xcodeproj/
+
+# CI lands once the gh token has the workflow scope
+.github/
